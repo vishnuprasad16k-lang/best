@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Best Friend 💛</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffb347, #ffcc33);
+  overflow: hidden;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.box {
+  background: rgba(255,255,255,0.9);
+  padding: 30px;
+  border-radius: 25px;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+h1 {
+  margin-bottom: 15px;
+}
+
+button {
+  padding: 12px 30px;
+  font-size: 1.1em;
+  border: none;
+  border-radius: 25px;
+  background: #ff9800;
+  color: white;
+  cursor: pointer;
+}
+
+.photo {
+  width: 220px;
+  height: 220px;
+  border-radius: 20px;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: #fff3cd;
+  padding: 20px;
+  border-radius: 18px;
+}
+
+/* HEARTS & STARS */
+.heart, .star {
+  position: fixed;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="page">
+  <div class="box">
+    <h1>Hey ANU 💛</h1>
+    <p>I made something special for you 😊</p>
+    <button onclick="openSurprise()">Click Me ✨</button>
+  </div>
+</div>
+
+<script>
+function openSurprise() {
+  document.body.innerHTML = `
+    <audio autoplay loop>
+      <source src="music/song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+      <div class="box">
+        <img src="file:///C:/Users/vishn/OneDrive/Documents/manya/manya.jpg.jpeg" class="photo">
+
+        <div class="card">
+          <h2>My Best Friend 💫</h2>
+          <p>
+            You’re not just my best friend,<br>
+            you’re my safe place, my laughter, and my comfort 💛<br><br>
+            Thank you for always being there for me.
+          </p>
+          <p><strong>Forever besties 🤞✨</strong></p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  startAnimation();
+}
+
+function startAnimation() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = Math.random() > 0.5 ? "heart" : "star";
+    heart.innerHTML = heart.className === "heart" ? "💛" : "✨";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
