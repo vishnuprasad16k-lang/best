@@ -2,127 +2,139 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<title>For Manya ❤️</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Best Friend 💛</title>
 
 <style>
-body {
+* {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
   font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg, #ffb347, #ffcc33);
-  overflow: hidden;
 }
 
-.container {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 20px;
-}
-
-.box {
-  background: rgba(255,255,255,0.9);
-  padding: 30px;
-  border-radius: 25px;
-  max-width: 380px;
-  width: 100%;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-}
-
-h1 {
-  margin-bottom: 15px;
-}
-
-button {
-  padding: 12px 30px;
-  font-size: 1.1em;
-  border: none;
-  border-radius: 25px;
-  background: #ff9800;
+body {
+  background: black;
   color: white;
-  cursor: pointer;
+  overflow-x: hidden;
 }
 
-.photo {
-  width: 220px;
-  height: 220px;
-  border-radius: 20px;
-  object-fit: cover;
-  margin-bottom: 20px;
-}
-
-.card {
-  background: #fff3cd;
-  padding: 20px;
-  border-radius: 18px;
-}
-
-/* HEARTS & STARS */
-.heart, .star {
+/* Floating Hearts */
+.heart {
   position: fixed;
+  color: red;
   font-size: 20px;
   animation: float 6s linear infinite;
-  opacity: 0.8;
 }
 
 @keyframes float {
-  0% { transform: translateY(100vh); }
-  100% { transform: translateY(-10vh); }
+  0% { bottom: -10px; opacity: 0; }
+  50% { opacity: 1; }
+  100% { bottom: 100vh; opacity: 0; }
+}
+
+/* Pages */
+.page {
+  min-height: 100vh;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.page.active {
+  display: flex;
+}
+
+/* Buttons */
+button {
+  padding: 12px 25px;
+  background: red;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 25px;
+  margin-top: 25px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: darkred;
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 15px;
+  width: 100%;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 15px;
+  border: 2px solid red;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container" id="page">
-  <div class="box">
-    <h1>Hey ANU 💛</h1>
-    <p>I made something special for you 😊</p>
-    <button onclick="openSurprise()">Click Me ✨</button>
+<!-- Page 1 -->
+<div class="page active" id="page1">
+  <div>
+    <h1>Hey Manya 🖤❤️</h1>
+    <p style="margin-top:15px;">I made something special just for you</p>
+    <button onclick="nextPage(2)">Click here bestie 😌</button>
+  </div>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+  <div>
+    <h2>To My Best Friend 💌</h2>
+    <p style="margin-top:20px; line-height:1.7;">
+      You’re not just my bestie, you’re my comfort person.<br>
+      The one who understands me even when I don’t say much.<br><br>
+      Thank you for being real, caring, and always there for me.<br>
+      I’m genuinely lucky to have you, Manya 🖤❤️
+    </p>
+    <button onclick="nextPage(3)">Our Memories 📸</button>
+  </div>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page3">
+  <div style="width:100%;">
+    <h2>Us 🫶</h2>
+    <p style="margin-bottom:20px;">Some moments I never want to forget</p>
+    <div class="gallery">
+      <img src="file:///C:/Users/vishn/OneDrive/Desktop/manya-site/images/pic1.jpg.jpeg">
+      <img src="file:///C:/Users/vishn/OneDrive/Desktop/manya-site/images/pic2.jpg.jpeg">
+      <img src="file:///C:/Users/vishn/OneDrive/Desktop/manya-site/images/pic3.jpg.jpeg">
+      <img src="file:///C:/Users/vishn/OneDrive/Desktop/manya-site/images/pic4.jpg.jpeg">
+    </div>
+    <p style="margin-top:25px;">Best friends forever ♾️</p>
   </div>
 </div>
 
 <script>
-function openSurprise() {
-  document.body.innerHTML = `
-    <audio autoplay loop>
-      <source src="music/song.mp3" type="audio/mpeg">
-    </audio>
-
-    <div class="container">
-      <div class="box">
-        <img src="file:///C:/Users/vishn/OneDrive/Documents/manya/manya.jpg.jpeg" class="photo">
-
-        <div class="card">
-          <h2>My Best Friend 💫</h2>
-          <p>
-            You’re not just my best friend,<br>
-            you’re my safe place, my laughter, and my comfort 💛<br><br>
-            Thank you for always being there for me.
-          </p>
-          <p><strong>Forever besties 🤞✨</strong></p>
-        </div>
-      </div>
-    </div>
-  `;
-
-  startAnimation();
+function nextPage(num) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + num).classList.add('active');
 }
 
-function startAnimation() {
-  setInterval(() => {
-    const heart = document.createElement("div");
-    heart.className = Math.random() > 0.5 ? "heart" : "star";
-    heart.innerHTML = heart.className === "heart" ? "💛" : "✨";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
-    document.body.appendChild(heart);
-
-    setTimeout(() => heart.remove(), 6000);
-  }, 300);
-}
+// Hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 400);
 </script>
 
 </body>
